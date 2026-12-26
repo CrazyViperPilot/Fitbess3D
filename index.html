@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Viper Pit</title>
+    <link rel="icon" href="data:," />
+    <style>
+      :root { color-scheme: dark; }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px;
+        background: #0b0f0c; color: #e6f2e4; font: 18px/1.5 system-ui, sans-serif;
+      }
+      main { max-width: 34rem; }
+      h1 { margin: 0 0 8px; font-size: 3.5rem; line-height: 1; letter-spacing: -0.03em; color: #7dff4f; }
+      ul { padding-left: 1.2em; }
+      li { margin: 6px 0; }
+      button {
+        margin-top: 16px; width: 100%; padding: 22px; border: 0; border-radius: 12px; cursor: pointer;
+        background: #7dff4f; color: #0b0f0c; font: 700 1.4rem system-ui, sans-serif;
+      }
+      button:hover { background: #a3ff82; }
+      button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+      #note { margin-top: 16px; padding: 16px; border-radius: 12px; background: #1a231b; }
+      [hidden] { display: none !important; }
+      canvas { display: block; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Viper Pit</h1>
+      <p>Schlagtest: 2 Minuten lang schnellen Vipern auf dich zu. Box sie aus der Luft.</p>
+      <ul>
+        <li>Räum etwa 2 × 2 Meter frei.</li>
+        <li>Zieh die Handschlaufen der Controller fest.</li>
+        <li>Bleib im leuchtenden Ring. Die Brille warnt hier nicht vor Möbeln.</li>
+        <li>Pause: Menütaste oder X am linken Controller.</li>
+      </ul>
+      <button id="start" hidden>Spiel starten</button>
+      <p id="note" role="status">Prüfe Headset …</p>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

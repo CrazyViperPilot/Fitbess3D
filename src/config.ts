@@ -1,6 +1,6 @@
 /** Alle Stellwerte an einem Ort. Längen in Metern, Zeiten in Sekunden, Tempo in m/s. */
 export const CFG = {
-  session: { duration: 120, countdown: 3, maxStep: 0.1, controllerTimeout: 2 },
+  session: { duration: 120, countdown: 3, maxStep: 0.1, controllerTimeout: 2, resultLock: 2 },
 
   calibration: { holdTime: 1, minHeadHeight: 0.9 },
 

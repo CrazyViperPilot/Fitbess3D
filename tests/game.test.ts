@@ -126,6 +126,7 @@ describe('PunchGame', () => {
     g.update(DT, input({ recentered: true }));
     expect(g.phase).toBe('calibrate');
     expect(g.vipers.length).toBe(0);
+    expect(g.arena, 'alter Ring darf nicht an falscher Stelle stehen bleiben').toBeNull();
     const head = { pos: { x: 3, y: 1.6, z: 1 }, yaw: 1 };
     run(g, 1.05, { holding: true, head });
     run(g, 2.5, { head });
@@ -194,6 +195,15 @@ describe('PunchGame', () => {
   it('überspringt das Ergebnis nicht durch noch gehaltene Trigger', () => {
     const g = started();
     run(g, 125, { holding: true });
+    expect(g.phase).toBe('result');
+  });
+
+  it('hält das Ergebnis 2 s lang gegen versehentlichen Triggerdruck', () => {
+    const g = started();
+    run(g, 120.05);
+    expect(g.phase).toBe('result');
+    run(g, 0.5);
+    run(g, 0.2, { holding: true });
     expect(g.phase).toBe('result');
   });
 

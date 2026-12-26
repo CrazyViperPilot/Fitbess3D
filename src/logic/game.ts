@@ -63,6 +63,7 @@ export class PunchGame {
   private nextId = 1;
   private wasHolding = false;
   private handsMissing = 0;
+  private resultAge = 0;
 
   constructor(private readonly rng: () => number = Math.random) {
     this.restart();
@@ -74,6 +75,7 @@ export class PunchGame {
 
   restart(): void {
     this.phase = 'calibrate';
+    this.arena = null;
     this.stats = emptyStats();
     this.clock = new SessionClock(CFG.session.duration, CFG.session.countdown);
     this.spawner = new Spawner(this.rng);
@@ -98,6 +100,7 @@ export class PunchGame {
 
     if (input.recentered && this.phase !== 'result' && this.phase !== 'calibrate') {
       this.clock.pause();
+      this.arena = null;
       this.vipers = [];
       this.calibrator.reset();
       this.phase = 'calibrate';
@@ -107,7 +110,8 @@ export class PunchGame {
       case 'calibrate':
         return this.calibrate(step, input);
       case 'result':
-        if (pressed) this.restart();
+        this.resultAge += step;
+        if (pressed && this.resultAge >= CFG.session.resultLock) this.restart();
         return [];
       case 'paused':
         if (pressed || input.pausePressed) this.resume();
@@ -147,6 +151,7 @@ export class PunchGame {
     if (this.clock.state === 'done') {
       this.vipers = [];
       this.phase = 'result';
+      this.resultAge = 0;
       return [{ type: 'finish' }];
     }
     if (!this.outside) this.spawn(dt, events);

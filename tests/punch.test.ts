@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { HandTracker, sweptHit } from '../src/logic/punch';
+import { HandTracker, hapticStrength, sweptHit } from '../src/logic/punch';
 
 const v = (x: number, y = 0, z = 0) => ({ x, y, z });
 
@@ -55,5 +55,14 @@ describe('sweptHit', () => {
   });
   it('trifft bei ruhender Überlappung', () => {
     expect(sweptHit(v(0), v(0), v(0.1), v(0.1), 0.2)).toBe(true);
+  });
+});
+
+describe('hapticStrength', () => {
+  it('steigt mit dem Schlagtempo von 0,4 auf 1', () => {
+    expect(hapticStrength(1.5)).toBeCloseTo(0.4);
+    expect(hapticStrength(3.75)).toBeCloseTo(0.7);
+    expect(hapticStrength(6)).toBeCloseTo(1);
+    expect(hapticStrength(12)).toBe(1);
   });
 });

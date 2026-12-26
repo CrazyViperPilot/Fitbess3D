@@ -1,5 +1,5 @@
 import { CFG } from '../config';
-import { copy, distance, type V3 } from './vec';
+import { clamp, copy, distance, type V3 } from './vec';
 
 /** Verfolgt einen Controller. Das Tempo ist die Spitze des letzten Moments, weil Arme kurz vor dem Treffer abbremsen. */
 export class HandTracker {
@@ -45,4 +45,9 @@ export function sweptHit(h0: V3, h1: V3, s0: V3, s1: V3, r: number): boolean {
   const len2 = dx * dx + dy * dy + dz * dz;
   const t = len2 > 0 ? Math.min(1, Math.max(0, -(ax * dx + ay * dy + az * dz) / len2)) : 0;
   return Math.hypot(ax + dx * t, ay + dy * t, az + dz * t) <= r;
+}
+
+/** Vibrationsstärke: 1,5 m/s ergibt 0,4, ab 6 m/s volle Kraft. */
+export function hapticStrength(speed: number): number {
+  return clamp(0.4 + ((speed - CFG.punch.minSpeed) / 4.5) * 0.6, 0.4, 1);
 }
