@@ -142,7 +142,11 @@ export class Hud {
     placeInArena(mesh, g.arena!, g.arena!.standHeight + 0.45, 2.3);
     const time = clock(g.clock.remaining);
     const { points, combo } = g.stats;
-    this.status.draw(`${time}|${points}|${combo}`, (c) => {
+    this.status.draw(`${time}|${points}|${combo}`, (c, w, h) => {
+      c.fillStyle = 'rgba(11, 15, 12, 0.7)';
+      c.beginPath();
+      c.roundRect(8, 8, w - 16, h - 40, 36);
+      c.fill();
       c.fillStyle = '#ffffff';
       c.font = `700 150px ${FONT}`;
       c.fillText(time, 512, 100);

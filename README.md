@@ -17,9 +17,9 @@ Mixed-Reality-Fitnessspiel für die Meta Quest 3. Schlangen greifen im eigenen Z
 
 Schläge zählen ab 1,5 m/s, dann leuchten die Handschuhe grün.
 
-## Einmalig: GitHub Pages einschalten
+## Veröffentlichen
 
-Repo → Settings → Pages → Source: **GitHub Actions**. Danach unter Actions den letzten Lauf neu starten.
+Jeder Push auf `main` oder den Arbeitsbranch testet, baut und veröffentlicht automatisch über GitHub Actions.
 
 ## Entwickeln
 
